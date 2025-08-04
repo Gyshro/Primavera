@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Estoure as espinhas</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      font-family: sans-serif;
+      overflow: hidden;
+      background: black;
+    }
+
+    #container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    #imagem-fundo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      z-index: 0;
+    }
+
+    #intro {
+      position: absolute;
+      top: 15px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: rgba(0, 0, 0, 0.6);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-size: 1.2em;
+      text-align: center;
+      z-index: 3;
+      transition: opacity 1s ease;
+    }
+
+    #bolhas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: grid;
+      width: 100%;
+      height: 100%;
+      grid-template-columns: repeat(6, 1fr);
+      grid-template-rows: repeat(10, 1fr);
+      z-index: 1;
+    }
+
+    .bolha {
+      background-color: rgba(255, 0, 0, 0.6);
+      border-radius: 50%;
+      margin: 5px;
+      transition: opacity 0.2s ease;
+      touch-action: manipulation;
+      box-shadow: inset 0 0 4px rgba(0,0,0,0.5);
+    }
+
+    .bolha.estourada {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #botao-avancar {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 15px 30px;
+      font-size: 1.2em;
+      background-color: gold;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      z-index: 2;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="container">
+    <div id="intro" id="intro-text">Como eu sei que você gosta muito... estoure as espinhas.</div>
+
+    <img src="gatim doido.png" alt="Imagem surpresa" id="imagem-fundo">
+
+    <div id="bolhas"></div>
+
+    <button id="botao-avancar" onclick="window.location.href='mensagem.html'">Avançar</button>
+  </div>
+
+  <script>
+    const bolhasContainer = document.getElementById("bolhas");
+    const totalColunas = 6;
+    const totalLinhas = 10;
+    const totalBolhas = totalColunas * totalLinhas;
+    let bolhasEstouradas = 0;
+
+    // Criar bolhas
+    for (let i = 0; i < totalBolhas; i++) {
+      const bolha = document.createElement("div");
+      bolha.classList.add("bolha");
+      bolha.addEventListener("click", estourar);
+      bolha.addEventListener("touchstart", estourar);
+      bolhasContainer.appendChild(bolha);
+    }
+
+    // Função de estouro
+    function estourar(e) {
+      const alvo = e.target;
+      if (!alvo.classList.contains("estourada")) {
+        alvo.classList.add("estourada");
+        bolhasEstouradas++;
+        if (bolhasEstouradas >= totalBolhas) {
+          document.getElementById("botao-avancar").style.display = "block";
+        }
+      }
+    }
+
+    // Esconder o texto introdutório após 5 segundos
+    setTimeout(() => {
+      const intro = document.getElementById("intro");
+      intro.style.opacity = 0;
+      setTimeout(() => {
+        intro.style.display = "none";
+      }, 1000);
+    }, 5000);
+  </script>
+</body>
+</html>

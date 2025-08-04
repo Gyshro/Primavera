@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Mensagem</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: black;
+      color: #ff4d4d;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5em;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    #container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      position: relative;
+    }
+
+    #mensagem {
+      max-width: 90%;
+      padding: 20px;
+      z-index: 2;
+      display: none;
+      line-height: 1.6;
+      max-height: 100vh;
+      overflow-y: auto;
+    }
+
+    .side-image {
+      position: absolute;
+      width: 100px;
+      height: auto;
+      top: 50%;
+      transform: translateY(-50%);
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      z-index: 1;
+    }
+
+    .left {
+      left: 10px;
+    }
+
+    .right {
+      right: 10px;
+    }
+
+    #botao-ver {
+      position: absolute;
+      z-index: 3;
+      padding: 15px 30px;
+      background: gold;
+      color: black;
+      font-size: 1.2em;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    #mensagem::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    #mensagem::-webkit-scrollbar-thumb {
+      background-color: #ff4d4d;
+      border-radius: 3px;
+    }
+  </style>
+
+  <!-- Fonte bonita e legível -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div id="container">
+    <button id="botao-ver" onclick="iniciarMensagem()">Ver</button>
+    <div id="mensagem"></div>
+
+    <img src="img1.jpg" class="side-image left" id="img0" />
+    <img src="img2.jpg" class="side-image right" id="img1" />
+    <img src="img3.png" class="side-image left" id="img2" />
+    <img src="img4.jpg" class="side-image right" id="img3" />
+    <img src="img5.jpg" class="side-image left" id="img4" />
+    <img src="img6.gif" class="side-image right" id="img5" />
+
+    <audio id="musica" src="musica.mp3"></audio>
+  </div>
+
+  <script>
+    const texto = `Oi, Cereja.
+Ou melhor, primavera.
+
+"Primavera? Tá doido?" Sim, primavera.
+Quando chega a transição pra essa estação, consigo ver que o cinza e o marrom do mundo é automaticamente substituído por cores mais vívidas, por tons que vibram diante de respingos d’água no ambiente, com aquele cheiro fresco de terra molhada que relembra memórias boas, assim como as memórias que eu tenho da primeira vez que me mostrou seus gatinhos. As poças reluzem como pequenos espelhos quebrados sobre o chão de pedras que transcendem detalhes minuciosos seus, desde pequenas manias suas de olhar sorrateiramente para os lados, até traços seus cutucando o seu próprio rosto. Sem contar também de seu sorriso refletindo galhos recém floridos e nuvens preguiçosas que se arrastam pelo céu claro, como se fosse um paraíso inteirinho. Assim como a primavera com o seu ar que carrega uma umidade até aconchegante principalmente embaixo da coberta, lembra da ternura de quando você faz um biquinho bonito em uma foto qualquer ou principalmente quando você canta a letra de qualquer música, principalmente a da Dua Lipa ou Lana del Rey com a sua voz brilhosa, tal qual as folhas das plantas reluzidas pela chuva dessa estação. Você também parece feita de orvalho luminescente, como se cada parte sua fosse composta por detalhes de um jardim vivo depois de regado, daqueles que só encontra sonhando e deve ser exatamente por isso que eu devo sonhar tanto com você, porque nos sonhos eu posso te vislumbrar melhor. E se possível, que eu veja em meus sonhos o seu olhar que tem o mesmo tom profundo das lavandas ao entardecer, com o seu jeito marcante, as vezes excêntrico mas único como o desabrochar de azaléias nas manhãs ainda frias de agosto ou setembro. E claro... como não deixar de te assemelhar ao girassol? Mesmo nos dias nublados e difícil de cultivar, é uma vez e se torna uma raridade, radiante até nos dias mais escuros. Pode até ser margarida também com a sua simplicidade em muitos aspectos mas IMPOSSÍVEL esquecer. Olha tem dias que você é até jacarandá, simplesmente marcante até no jeito que você dá uma mordida no morango do amor como se fosse a sua primeira mordida em semanas em algo, mas obviamente mais marcada pela sua unicidade. E é impossível não te notar, por isso e muitos outros fatores.
+
+E não estou dizendo que você é uma primavera pela sua exímia beleza, até porque de todas as pinturas de Claude Monet em suas pinturas primavéricas, sendo o seu sorriso o mais bonitos. Mas sim por todos os mínimos detalhes que você representa, pois de todas as músicas de Chico Buarque, o som da sua risada é o que mais mexe comigo. De todas as esculturas de Michelangelo, cada célula sua e suas nuances é a com maior significado. De todas as histórias da Jane Austen, a que estamos vivendo é a mais emocionante. De todas as formas de arte, você é a melhor arte que pude conhecer, em respingos da primavera que se aproxima.
+
+Obrigado por ser a primavera pela qual eu posso deslumbrar, minha primavera.
+`;
+
+    const container = document.getElementById("mensagem");
+    let index = 0;
+    let imagemIndex = 0;
+    const imagens = [
+      document.getElementById("img0"),
+      document.getElementById("img1"),
+      document.getElementById("img2"),
+      document.getElementById("img3"),
+      document.getElementById("img4"),
+      document.getElementById("img5")
+    ];
+
+    function iniciarMensagem() {
+      document.getElementById("botao-ver").style.display = "none";
+      document.getElementById("mensagem").style.display = "block";
+      document.getElementById("musica").play();
+      digitar();
+    }
+
+    function digitar() {
+      if (index < texto.length) {
+        container.textContent += texto.charAt(index);
+        index++;
+
+        if (index % 60 === 0) {
+          imagens.forEach((img) => img.style.opacity = 0);
+          imagens[imagemIndex].style.opacity = 1;
+          imagemIndex = (imagemIndex + 1) % imagens.length; // LOOP AQUI
+        }
+
+        setTimeout(digitar, 65);
+      }
+    }
+  </script>
+
+</body>
+</html>
